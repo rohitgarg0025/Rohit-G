@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohit Garg | Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS VARIABLES FOR PREMIUM THEME */
+        :root {
+            --bg-dark: #070a13;
+            --bg-glass: rgba(15, 22, 42, 0.65);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --primary-glow: linear-gradient(135deg, #6366f1, #a855f7);
+            --accent-pink: #ec4899;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* AMBIENT GLOW EFFECTS */
+        .glow-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.12);
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glow-2 {
+            position: absolute;
+            top: 40%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: rgba(168, 85, 247, 0.1);
+            filter: blur(150px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* GLASSMORPHISM PRIMITIVE */
+        .glass {
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 1.25rem;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1050px;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: var(--primary-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-btn {
+            background: var(--primary-glow);
+            color: white;
+            padding: 0.6rem 1.4rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-h: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 1.5rem 4rem 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #818cf8;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .badge span {
+            width: 8px;
+            height: 8px;
+            background: #818cf8;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(99, 102, 241, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-tight: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #818cf8, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            font-weight: 700;
+            border-radius: 0.85rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: #ffffff;
+            color: #070a13;
+        }
+
+        .btn-primary:hover {
+            background: #e5e7eb;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateY(-2px);
+        }
+
+        .social-links {
+            margin-top: 4rem;
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            transition: var(--transition-smooth);
+        }
+
+        .social-links a:hover {
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* PROJECTS SECTION */
+        .section-container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 6rem 1.5rem;
+        }
+
+        .section-header {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: var(--transition-smooth);
+        }
+
+        .project-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .project-thumbnail {
+            height: 200px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.2));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .project-thumbnail i {
+            font-size: 3.5rem;
+            color: rgba(129, 140, 248, 0.4);
+            transition: var(--transition-smooth);
+        }
+
+        .project-card:hover .project-thumbnail i {
+            transform: scale(1.1);
+            color: rgba(129, 140, 248, 0.7);
+        }
+
+        .project-content {
+            padding: 1.75rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #818cf8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-tags span {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 2rem;
+            color: #d1d5db;
+        }
+
+        /* DYNAMIC CONTACT BUTTON */
+        .contact-box {
+            text-align: center;
+            padding: 5rem 2rem;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        .contact-box h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--primary-glow);
+            color: white;
+            padding: 1.1rem 2.5rem;
+            font-weight: 700;
+            border-radius: 0.85rem;
+            text-decoration: none;
+            margin-top: 2rem;
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.25);
+            transition: var(--transition-smooth);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 35px rgba(99, 102, 241, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            color: #4b5563;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.75rem; }
+            .hero p { font-size: 1rem; }
+            .cta-group { flex-direction: column; width: 100%; }
+            .btn-primary, .btn-secondary { text-align: center; }
+            .contact-box h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <nav class="navbar glass">
+        <a href="#" class="logo">ROHIT GARG</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <a href="#contact" class="nav-btn">Let's Talk</a>
+    </nav>
+
+    <section class="hero">
+        <div class="badge glass">
+            <span></span> Live Portfolio Architecture
+        </div>
+        <h1>
+            Engineering Minimal & <br>
+            <span class="gradient-text">Immersive Interfaces</span>
+        </h1>
+        <p>
+            Hi, I'm Rohit. A developer specializing in building high-fidelity web systems with vanilla efficiency and ultra-clean modern interactions.
+        </p>
+        <div class="cta-group">
+            <a href="#projects" class="btn-primary">Explore Work</a>
+            <a href="#contact" class="btn-secondary">Get In Touch</a>
+        </div>
+        <div class="social-links">
+            <a href="https://github.com" target="_blank"><i class="ri-github-fill"></i></a>
+            <a href="https://youtube.com" target="_blank"><i class="ri-youtube-fill"></i></a>
+            <a href="https://instagram.com" target="_blank"><i class="ri-instagram-line"></i></a>
+        </div>
+    </section>
+
+    <section id="projects" class="section-container">
+        <div class="section-header">
+            <h2>Featured Projects</h2>
+            <p>A meticulous selection of recent engineering developments.</p>
+        </div>
+        <div class="project-grid">
+            <div class="project-card glass">
+                <div class="project-thumbnail">
+                    <i class="ri-macbook-line"></i>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Frontend System</span>
+                    <h3>Interactive Dashboard</h3>
+                    <p>An elite, clean layout focusing heavily on asset optimization, layout shifts reduction, and buttery smooth transitions.</p>
+                    <div class="tech-tags">
+                        <span>HTML5</span>
+                        <span>CSS Variables</span>
+                        <span>Vanilla JS</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card glass">
+                <div class="project-thumbnail">
+                    <i class="ri-terminal-window-line"></i>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Logic Engine</span>
+                    <h3>Core Java Architecture</h3>
+                    <p>Back-end computational logic designed with advanced data structures, targeting premium time & space complexity optimization.</p>
+                    <div class="tech-tags">
+                        <span>Java Core</span>
+                        <span>Algorithms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-container">
+        <div class="contact-box glass">
+            <h2>Let's initiate a system build.</h2>
+            <p>Click below to seamlessly copy my deployment email to your clipboard.</p>
+            <button class="btn-submit" id="copyEmailBtn">
+                <i class="ri-mail-send-line"></i> <span id="btnText">Copy Professional Email</span>
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Rohit Garg. Engineered with raw performance.</p>
+    </footer>
+
+    <script>
+        // Smooth Title Animation on Scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.project-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'var(--transition-smooth)';
+                observer.observe(card);
+            });
+        });
+
+        // Interactive Clipboard Copy Logic for Contact
+        const copyBtn = document.getElementById('copyEmailBtn');
+        const btnText = document.getElementById('btnText');
+        const developerEmail = "rohitgarg0025@gmail.com"; // Isko replace kr lena
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(developerEmail).then(() => {
+                btnText.innerText = "Email Copied Successfully!";
+                copyBtn.style.background = "linear-gradient(135deg, #10b981, #059669)"; // Green Success Glow
+                
+                setTimeout(() => {
+                    btnText.innerText = "Copy Professional Email";
+                    copyBtn.style.background = "var(--primary-glow)";
+                }, 3000);
+            }).catch(err => {
+                console.error('Could not copy text: ', err);
+            });
+        });
+    </script>
+</body>
+</html>
